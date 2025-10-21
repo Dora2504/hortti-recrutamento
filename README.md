@@ -138,11 +138,11 @@ Campos: `id, username, password, createdAt`
 
 ##  O que Funcionou
 
-- ✅ **Containerização** – Docker Compose funcionando  
-- ✅ **Banco de Dados** – PostgreSQL com dados iniciais  
-- ✅ **API Básica** – endpoints GET funcionando  
-- ✅ **Autenticação JWT** – configurada corretamente  
-- ✅ **Documentação Completa** – README e guias atualizados  
+-  **Containerização** – Docker Compose funcionando  
+-  **Banco de Dados** – PostgreSQL com dados iniciais  
+-  **API Básica** – endpoints GET funcionando  
+-  **Autenticação JWT** – configurada corretamente  
+-  **Documentação Completa** – README e guias atualizados  
 
 ---
 
@@ -177,7 +177,7 @@ A IA foi utilizada para:
 
 ---
 
-## 👥 Desenvolvimento
+##  Desenvolvimento
 
 ```bash
 # Branch de entrega
