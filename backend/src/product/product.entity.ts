@@ -9,7 +9,7 @@ export class Product {
   name: string;
 
   @Column()
-  category: string;
+  category: string; // 'fruta', 'verdura', 'legume'
 
   @Column('numeric', { precision: 10, scale: 2, default: 0 })
   price: number;
@@ -22,4 +22,10 @@ export class Product {
 
   @Column({ nullable: true })
   weight: number;
+
+  @Column({ nullable: true })
+  imageUrl: string;
+
+  @Column({ default: () => 'CURRENT_TIMESTAMP' })
+  createdAt: Date;
 }

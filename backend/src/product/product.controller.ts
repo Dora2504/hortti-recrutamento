@@ -1,32 +1,44 @@
-import { Controller, Get, Post, Body, Param, Query, Put, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Body, Param, Query, UseGuards, UseInterceptors, UploadedFile } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { ProductService } from './product.service';
+import { Product } from './product.entity';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller('products')
 export class ProductController {
-  constructor(private service: ProductService) {}
-
-  @Post()
-  create(@Body() body: any) {
-    return this.service.create(body);
-  }
+  constructor(private readonly productService: ProductService) {}
 
   @Get()
-  findAll(@Query('page') page = '1', @Query('limit') limit = '10', @Query('search') search?: string, @Query('category') category?: string) {
-    return this.service.findAll(Number(page), Number(limit), search, category);
+  async findAll(
+    @Query('search') search?: string,
+    @Query('sortBy') sortBy?: string,
+    @Query('sortOrder') sortOrder?: 'ASC' | 'DESC',
+  ): Promise<Product[]> {
+    return this.productService.findAll(search, sortBy, sortOrder);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.service.findOne(Number(id));
+  async findOne(@Param('id') id: string): Promise<Product> {
+    return this.productService.findOne(+id);
+  }
+
+  @Post()
+  @UseGuards(JwtAuthGuard)
+  async create(@Body() productData: Partial<Product>): Promise<Product> {
+    return this.productService.create(productData);
   }
 
   @Put(':id')
-  update(@Param('id') id: string, @Body() body: any) {
-    return this.service.update(Number(id), body);
+  @UseGuards(JwtAuthGuard)
+  async update(@Param('id') id: string, @Body() productData: Partial<Product>): Promise<Product> {
+    return this.productService.update(+id, productData);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.service.remove(Number(id));
+  @UseGuards(JwtAuthGuard)
+  async remove(@Param('id') id: string): Promise<void> {
+    return this.productService.remove(+id);
   }
+
+
 }
